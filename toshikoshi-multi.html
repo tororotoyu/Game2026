@@ -518,6 +518,7 @@ function notify(list){
   +`<section><div>${ic("cup",48)}</div><em>ACHIEVEMENT UNLOCKED</em>${list.map(([k,t])=>`<b>${t}</b>${k==="n"?"<small>ハードモードとエンドレスモードが解放されました</small>":k==="h"?"<small>ハードエンドレスが解放されました</small>":k==="n100"?"<small>「はね」を手に入れました</small>":k==="h100"?"<small>「おうごんのはね」を手に入れました</small>":""}`).join("")}</section>`;
  document.body.appendChild(d);setTimeout(()=>d.remove(),5500);
 }
+let peer=null,isHost=false,roomId="",hostConn=null,clients=new Map(),remotes=new Map(),clockOffset=0,lastSend=0;
 function unlock(sec){const m=cfg.hard?"h":"n",keysNow=sec<100?[m,m+"100"]:[m],fresh=ACH.filter(([k])=>keysNow.includes(k)&&!got[k]);
  for(const k of keysNow)got[k]=true;try{localStorage.setItem("ach5",JSON.stringify(got))}catch(e){}drawAch();drawHard();if(fresh.length){notify(fresh);sfx("ach")}return fresh.length>0}
 function tab(){$("confirm").hidden=$("confirm2").hidden=true;$("set").hidden=false}
@@ -702,7 +703,7 @@ function drawGacha(){
  owned.add(pick);$("prizeName").textContent=EMOTES[pick];$("prizeDesc").textContent="新しいエモートを獲得！";
  saveCollection();buildEmoteMenu();$("prize").hidden=false;geo("clear");
 }
-let peer=null,isHost=false,roomId="",hostConn=null,clients=new Map(),remotes=new Map(),clockOffset=0,lastSend=0;
+
 const myDaruma=new T.Group();scene.add(myDaruma);
 localBody=new T.Mesh(ball,new T.MeshLambertMaterial({color:cfg.color}));localBody.scale.set(.65,.78,.65);localBody.position.y=.78;myDaruma.add(localBody);
 const localFace=new T.Mesh(ball,new T.MeshLambertMaterial({color:0xfff1dc}));localFace.scale.set(.42,.34,.22);localFace.position.set(0,1.02,-.5);myDaruma.add(localFace);
