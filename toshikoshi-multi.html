@@ -641,7 +641,7 @@ function horror(now){const deep=!!(cfg.endless&&cfg.hard);$("fear").hidden=!deep
  sunOrb.visible=moon.visible=false;sm.opacity=0;hemi.intensity=.5;sun.intensity=.15}
 const emoteMs=id=>id===8?7500:id===9?6500:id===11?5000:id===1?6000:id===7?4500:2600;
 const EMOTES=["拍手","だるま落とし","手を振る","ミラーボール","ハート","悲しい","怒り","がっかり","マトリョーシカ","ロケット","コマ","大富豪"];
-const owned=new Set(JSON.parse(localStorage.getItem("owned_emotes_mp")||"[]"));
+let ownedData=[];try{const raw=JSON.parse(localStorage.getItem("owned_emotes_mp")||"[]");if(Array.isArray(raw))ownedData=raw}catch(e){} const owned=new Set(ownedData.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<EMOTES.length));
 for(const i of [...owned])if(i<0||i>=EMOTES.length)owned.delete(i);
 let emoteUntil=0,myEmote="",chatSeq=0,forceThirdPerson=false,forceFrontView=false;
 const em=$("emoMenu");
@@ -1119,6 +1119,7 @@ function roomFromPassphrase(pass){
   return "y26-"+(h>>>0).toString(36).padStart(7,"0");
 }
 function startHost(){
+  if(typeof Peer==="undefined"){$("lMsg").textContent="通信ライブラリを読み込めません。通信環境を確認して再読み込みしてください。";return}
   const pass=$("hostPass").value.trim();if(!pass){$("lMsg").textContent="合言葉を設定してください";return}
   cleanupNet();
   roomId=roomFromPassphrase(pass);
@@ -1148,6 +1149,7 @@ function startHost(){
   peer.on("error",e=>{$("lMsg").textContent="接続エラー: "+e.type});
 }
 function joinRoom(targetId){
+  if(typeof Peer==="undefined"){$("lMsg").textContent="通信ライブラリを読み込めません。通信環境を確認して再読み込みしてください。";return}
   const raw=(targetId||"").trim();if(!raw){$("lMsg").textContent="合言葉を入力してください";return}
   const tid=raw.startsWith("y26-")?raw:roomFromPassphrase(raw);
   cleanupNet();
